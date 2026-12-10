@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your next two years: three ways forward</title>
+<meta name="claude:search" content="A plain, warm planning page for an insurance agent weighing three paths for the next two years: step away, keep going alone, or merge with a bigger agency. It has three tap-to-open option cards, reflection questions, and a calculator that compares monthly, yearly and three-year renewal income side by side. Works like a printable planning worksheet.">
+<style>
+  :root {
+    --bg: #faf7f5;
+    --card: #ffffff;
+    --ink: #2b2527;
+    --muted: #6b6164;
+    --line: #e8dfe1;
+    --accent: #c2416d;
+    --accent-soft: #fbe8ee;
+    --good: #2f7d5b;
+    --warn: #a0522d;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 24px 20px 64px; }
+  header.hero { padding: 40px 0 16px; }
+  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 14px; margin: 0 0 8px; }
+  h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.15; margin: 0 0 16px; }
+  h2 { font-size: clamp(24px, 4.5vw, 32px); line-height: 1.2; margin: 0 0 12px; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 680px; }
+  section { margin-top: 36px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+  @media (max-width: 760px) { .paths { grid-template-columns: 1fr; } }
+  .path {
+    text-align: left; cursor: pointer; font: inherit; color: inherit;
+    background: var(--card); border: 2px solid var(--line); border-radius: var(--radius);
+    padding: 20px; transition: border-color .15s, transform .15s, box-shadow .15s;
+    display: flex; flex-direction: column; gap: 6px; min-height: 150px;
+  }
+  .path:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.06); }
+  .path[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .path .num { font-size: 14px; font-weight: 700; color: var(--accent); }
+  .path .title { font-size: 21px; font-weight: 700; }
+  .path .sub { color: var(--muted); font-size: 16px; }
+  .panel { display: none; margin-top: 20px; }
+  .panel.open { display: block; }
+  ul.qs { padding-left: 22px; margin: 8px 0 16px; }
+  ul.qs li { margin-bottom: 8px; }
+  label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+  .hint { display: block; font-weight: 400; color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .field { margin-bottom: 18px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+  .inputbox { display: flex; align-items: center; border: 1px solid #cfc4c7; border-radius: 10px; background: #fff; overflow: hidden; }
+  .inputbox:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .inputbox span { padding: 0 12px; color: var(--muted); font-weight: 600; }
+  .inputbox input { flex: 1; border: 0; outline: 0; font: inherit; padding: 12px 12px; min-width: 0; background: transparent; }
+  .inputbox span + input { padding-left: 0; }
+  textarea { width: 100%; font: inherit; font-size: 16px; border: 1px solid #cfc4c7; border-radius: 10px; padding: 12px; min-height: 90px; resize: vertical; }
+  textarea:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.compare { width: 100%; border-collapse: collapse; min-width: 520px; }
+  table.compare th, table.compare td { padding: 12px 10px; text-align: right; border-bottom: 1px solid var(--line); }
+  table.compare th:first-child, table.compare td:first-child { text-align: left; color: var(--muted); font-weight: 600; }
+  table.compare thead th { font-size: 15px; vertical-align: bottom; }
+  table.compare thead th small { display: block; font-weight: 400; color: var(--muted); }
+  table.compare td { font-variant-numeric: tabular-nums; font-size: 19px; }
+  table.compare .merged { background: var(--accent-soft); }
+  .diff { font-size: 14px; display: block; }
+  .diff.up { color: var(--good); }
+  .diff.down { color: var(--warn); }
+  .note { font-size: 14px; color: var(--muted); }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  button.btn { font: inherit; font-size: 16px; padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  button.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.btn:hover { filter: brightness(.97); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: 15px; color: var(--muted); }
+  .check input { width: 20px; height: 20px; margin-top: 2px; }
+  .result-box { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin-top: 8px; }
+  .result-box strong { font-size: 20px; }
+  footer { margin-top: 48px; font-size: 14px; color: var(--muted); }
+  .print-only { display: none; }
+  @media print {
+    body { background: #fff; font-size: 13px; }
+    .wrap { padding: 0; }
+    .no-print, .paths, .btns { display: none !important; }
+    .panel { display: block !important; page-break-inside: avoid; }
+    .card { border: 1px solid #ccc; }
+    .print-only { display: block; }
+    textarea { border: 1px solid #ccc; min-height: 0; }
+    table.compare { min-width: 0; }
+    h1 { font-size: 26px; }
+    h2 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">A conversation, not a pitch</p>
+    <h1>What do you want for 2027 and 2028?</h1>
+    <p class="lead">Start there. Not with numbers, not with contracts. Just what you actually want the next two years to look like.</p>
+    <p class="lead">Things are changing. Farmers is getting stricter and leaning toward bigger, stronger agencies. That leaves most agents with three real options. None of them is wrong. This page walks through each one, honestly.</p>
+  </header>
+
+  <section aria-labelledby="paths-h">
+    <h2 id="paths-h">Three ways forward</h2>
+    <p>Tap one to open it. You can look at all three.</p>
+    <div class="paths" role="group" aria-label="Choose a path">
+      <button class="path" type="button" data-panel="p-sell" aria-pressed="false">
+        <span class="num">Option 1</span>
+        <span class="title">Step away</span>
+        <span class="sub">Sell your agency and walk away with a lump sum.</span>
+      </button>
+      <button class="path" type="button" data-panel="p-own" aria-pressed="false">
+        <span class="num">Option 2</span>
+        <span class="title">Keep going on your own</span>
+        <span class="sub">Stay independent and take on the new standards yourself.</span>
+      </button>
+      <button class="path" type="button" data-panel="p-merge" aria-pressed="false">
+        <span class="num">Option 3</span>
+        <span class="title">Merge</span>
+        <span class="sub">Join a bigger agency, keep your clients, share the load.</span>
+      </button>
+    </div>
+
+    <div id="p-sell" class="panel card">
+      <h3>Option 1: Step away</h3>
+      <p>Sometimes the right move is to take what you built and go. That is a real choice, and nobody should talk you out of it if it is what you want.</p>
+      <p>The question to answer is simple: is a lump sum today worth more to you than the income the book would keep paying you?</p>
+      <div class="grid2">
+        <div class="field">
+          <label for="lump">Lump sum offered
+            <span class="hint">The one-time amount you would get to walk away.</span></label>
+          <div class="inputbox"><span>$</span><input id="lump" inputmode="decimal" placeholder="e.g. 50,000" data-save></div>
+        </div>
+        <div class="field">
+          <label for="years">Years you would otherwise keep working
+            <span class="hint">Roughly how long you would stay if you did not sell.</span></label>
+          <div class="inputbox"><input id="years" inputmode="decimal" placeholder="e.g. 3" data-save><span>yrs</span></div>
+        </div>
+      </div>
+      <div class="result-box" id="sellResult">
+        Fill in the calculator below and the lump sum here to see the comparison.
+      </div>
+      <p class="note" style="margin-top:10px">This uses the "On your own in 2027" yearly figure from the calculator as the income you would be giving up. Taxes on a lump sum and on ongoing income can be different, so it is worth asking your tax person.</p>
+    </div>
+
+    <div id="p-own" class="panel card">
+      <h3>Option 2: Keep going on your own</h3>
+      <p>Plenty of agents do this and make it work. If that is you, great. The only thing that matters is being honest about what it will take, because the bar is going up either way.</p>
+      <p>Some questions worth sitting with:</p>
+      <ul class="qs">
+        <li>What would be different this time?</li>
+        <li>What would it take to hit the 2027 standards, and do you want to do that work?</li>
+        <li>Who would you hire, and how would you pay them before the book grows?</li>
+        <li>How many new policies a month would you need to keep your rate from dropping?</li>
+        <li>What does a good year look like for you, and what does a hard one look like?</li>
+      </ul>
+      <div class="field">
+        <label for="ownNotes">Your notes
+          <span class="hint">Just for you. Stays on this device only.</span></label>
+        <textarea id="ownNotes" data-save placeholder="What would you change? What would you need?"></textarea>
+      </div>
+    </div>
+
+    <div id="p-merge" class="panel card">
+      <h3>Option 3: Merge</h3>
+      <p>This is the closest thing to a real merger that exists for us. You keep taking care of the clients who already know and trust you. A bigger agency carries the weight that is getting heavier every year: staffing, standards, and the back office.</p>
+      <p>You keep your relationships. You get help growing the book. And you are not facing the new standards alone.</p>
+      <p>The specific terms are something we go over together, in person, so you can ask anything.</p>
+      <ul class="qs">
+        <li>What do you want your day to look like?</li>
+        <li>What parts of the job do you love, and what parts would you happily hand off?</li>
+        <li>What would you need to feel good about your clients being in good hands?</li>
+        <li>What questions do you want answered before you would even consider it?</li>
+      </ul>
+      <div class="field">
+        <label for="mergeNotes">Questions to bring up
+          <span class="hint">Write them down so nothing gets missed. Stays on this device only.</span></label>
+        <textarea id="mergeNotes" data-save placeholder="Anything you want to ask or make sure of"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="calc-h">
+    <div class="card">
+      <h2 id="calc-h">Run your own numbers</h2>
+      <p>Type in your own figures. Everything here is worked out on this screen. Nothing is sent anywhere.</p>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="monthly">Your monthly renewal commission today
+            <span class="hint">What renewals pay you in a typical month right now.</span></label>
+          <div class="inputbox"><span>$</span><input id="monthly" inputmode="decimal" placeholder="e.g. 5,000" data-save></div>
+        </div>
+        <div class="field">
+          <label for="rateNow">Your renewal rate today
+            <span class="hint">The percent you are paid on renewals now.</span></label>
+          <div class="inputbox"><input id="rateNow" inputmode="decimal" placeholder="e.g. 6" data-save><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="rateOwn">Your rate in 2027 on your own
+            <span class="hint">What you expect it to be if nothing else changes.</span></label>
+          <div class="inputbox"><input id="rateOwn" inputmode="decimal" placeholder="e.g. 4.5" data-save><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="rateMerged">Your rate if merged
+            <span class="hint">We fill this one in together.</span></label>
+          <div class="inputbox"><input id="rateMerged" inputmode="decimal" placeholder="Fill in together" data-save><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="chgOwn">Book change per year on your own (optional)
+            <span class="hint">Use a minus sign if you expect it to shrink. Leave blank for no change.</span></label>
+          <div class="inputbox"><input id="chgOwn" inputmode="decimal" placeholder="0" data-save><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="chgMerged">Book change per year if merged (optional)
+            <span class="hint">Leave blank for no change.</span></label>
+          <div class="inputbox"><input id="chgMerged" inputmode="decimal" placeholder="0" data-save><span>%</span></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="compare" aria-live="polite">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Today<small>if nothing changed</small></th>
+              <th scope="col">On your own<small>in 2027</small></th>
+              <th scope="col" class="merged">Merged<small>filled in together</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Renewal rate</td><td id="r-now">--</td><td id="r-own">--</td><td id="r-merged" class="merged">--</td></tr>
+            <tr><td>Monthly</td><td id="m-now">--</td><td id="m-own">--</td><td id="m-merged" class="merged">--</td></tr>
+            <tr><td>Yearly</td><td id="y-now">--</td><td id="y-own">--</td><td id="y-merged" class="merged">--</td></tr>
+            <tr><td>Over 3 years</td><td id="t-now">--</td><td id="t-own">--</td><td id="t-merged" class="merged">--</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:12px">These are estimates for planning, not promises. Real results depend on your contract, the rates actually paid, and how well the book is kept. The 3-year figure is possible, not guaranteed.</p>
+
+      <div class="btns">
+        <button class="btn primary" type="button" id="printBtn">Print or save as PDF</button>
+        <button class="btn" type="button" id="clearBtn">Clear my numbers</button>
+      </div>
+      <p class="note no-print" id="printNote" hidden>If no print window opened, use your browser's Share or Print menu instead.</p>
+      <p class="no-print" style="margin-top:14px">
+        <label class="check"><input type="checkbox" id="remember"> Remember my numbers and notes on this device. Leave this off on a shared computer.</label>
+      </p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="next-h">
+    <h2 id="next-h">Whatever you pick</h2>
+    <p>Take your time. Show this to the people you trust. The best decision is the one you still feel good about in 2028.</p>
+    <p class="print-only note">Printed from a planning worksheet. All figures were typed in by hand and are estimates only.</p>
+  </section>
+
+  <footer>
+    <p>This page does not collect, store, or send anything. Numbers you type stay in your browser, and only stay after you leave if you tick "Remember my numbers".</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "agency-options-v1";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Path buttons
+  var buttons = document.querySelectorAll(".path");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var panel = $(b.getAttribute("data-panel"));
+      var open = !panel.classList.contains("open");
+      panel.classList.toggle("open", open);
+      b.setAttribute("aria-pressed", open ? "true" : "false");
+      if (open) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+
+  function num(id) {
+    var v = ($(id).value || "").replace(/[$,%\s]/g, "");
+    if (v === "" || v === "-" || v === ".") return null;
+    var n = parseFloat(v);
+    return isFinite(n) ? n : null;
+  }
+  function money(n) {
+    if (n === null || !isFinite(n)) return "--";
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+  function pct(n) {
+    if (n === null) return "--";
+    return (Math.round(n * 100) / 100) + "%";
+  }
+  function threeYears(yearly, chgPct) {
+    var g = (chgPct || 0) / 100;
+    return yearly + yearly * (1 + g) + yearly * (1 + g) * (1 + g);
+  }
+  function setCell(id, text, base, val) {
+    var el = $(id);
+    el.textContent = text;
+    if (base !== null && val !== null && isFinite(base) && isFinite(val) && base !== 0) {
+      var d = val - base;
+      if (Math.round(d) !== 0) {
+        var s = document.createElement("span");
+        s.className = "diff " + (d > 0 ? "up" : "down");
+        s.textContent = (d > 0 ? "+" : "-") + money(Math.abs(d)) + " vs today";
+        el.appendChild(s);
+      }
+    }
+  }
+
+  function calc() {
+    var monthly = num("monthly"), rNow = num("rateNow"), rOwn = num("rateOwn"), rMer = num("rateMerged");
+    var cOwn = num("chgOwn"), cMer = num("chgMerged");
+    var premium = (monthly !== null && rNow) ? monthly / (rNow / 100) : null;
+
+    var mNow = monthly, yNow = monthly !== null ? monthly * 12 : null, tNow = yNow !== null ? yNow * 3 : null;
+    var mOwn = (premium !== null && rOwn !== null) ? premium * rOwn / 100 : null;
+    var yOwn = mOwn !== null ? mOwn * 12 : null;
+    var tOwn = yOwn !== null ? threeYears(yOwn, cOwn) : null;
+    var mMer = (premium !== null && rMer !== null) ? premium * rMer / 100 : null;
+    var yMer = mMer !== null ? mMer * 12 : null;
+    var tMer = yMer !== null ? threeYears(yMer, cMer) : null;
+
+    $("r-now").textContent = pct(rNow);
+    $("r-own").textContent = pct(rOwn);
+    $("r-merged").textContent = rMer === null ? "--" : pct(rMer);
+
+    setCell("m-now", money(mNow), null, null);
+    setCell("y-now", money(yNow), null, null);
+    setCell("t-now", money(tNow), null, null);
+    setCell("m-own", money(mOwn), mNow, mOwn);
+    setCell("y-own", money(yOwn), yNow, yOwn);
+    setCell("t-own", money(tOwn), tNow, tOwn);
+    setCell("m-merged", money(mMer), mNow, mMer);
+    setCell("y-merged", money(yMer), yNow, yMer);
+    setCell("t-merged", money(tMer), tNow, tMer);
+
+    // Sell comparison
+    var lump = num("lump"), years = num("years");
+    var box = $("sellResult");
+    if (lump !== null && yOwn !== null && yOwn > 0) {
+      var breakEven = lump / yOwn;
+      var html = "A lump sum of <strong>" + money(lump) + "</strong> equals about <strong>" +
+        (Math.round(breakEven * 10) / 10) + " years</strong> of income on your own at 2027 rates.";
+      if (years !== null && years > 0) {
+        var kept = threeYears(yOwn, cOwn);
+        if (years !== 3) {
+          var g = (cOwn || 0) / 100, total = 0, y = yOwn;
+          for (var i = 0; i < Math.floor(years); i++) { total += y; y *= (1 + g); }
+          var frac = years - Math.floor(years);
+          total += y * frac;
+          kept = total;
+        }
+        html += "<br>If you stayed " + years + " more year" + (years === 1 ? "" : "s") +
+          ", the book would pay you about <strong>" + money(kept) + "</strong> over that time.";
+      }
+      box.innerHTML = html;
+    } else {
+      box.textContent = "Fill in the calculator below and the lump sum here to see the comparison.";
+    }
+    save();
+  }
+
+  // Storage (only when the box is ticked)
+  var fields = document.querySelectorAll("[data-save]");
+  function save() {
+    try {
+      if (!$("remember").checked) return;
+      var data = {};
+      fields.forEach(function (f) { data[f.id] = f.value; });
+      localStorage.setItem(KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var data = JSON.parse(raw);
+      fields.forEach(function (f) { if (typeof data[f.id] === "string") f.value = data[f.id]; });
+      $("remember").checked = true;
+    } catch (e) {}
+  }
+
+  fields.forEach(function (f) { f.addEventListener("input", calc); });
+  $("remember").addEventListener("change", function () {
+    if (this.checked) save();
+    else { try { localStorage.removeItem(KEY); } catch (e) {} }
+  });
+  $("clearBtn").addEventListener("click", function () {
+    fields.forEach(function (f) { f.value = ""; });
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    $("remember").checked = false;
+    calc();
+  });
+  $("printBtn").addEventListener("click", function () {
+    $("printNote").hidden = false;
+    try { window.print(); } catch (e) {}
+  });
+
+  load();
+  calc();
+})();
+</script>
+</body>
+</html>
