@@ -48,6 +48,33 @@
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   ul, ol { margin: 8px 0 8px; padding-left: 1.25em; }
   li { margin: 0 0 12px; }
+  h3 { font-size: 20px; line-height: 1.3; margin: 22px 0 10px; }
+  .table-wrap { overflow-x: auto; }
+  table.rates { width: 100%; border-collapse: collapse; min-width: 560px; }
+  table.rates thead th {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #8a8083;
+    text-align: right;
+    padding: 4px 12px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.rates thead th:first-child { text-align: left; }
+  table.rates td, table.rates tbody th {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    vertical-align: middle;
+  }
+  table.rates tbody th { text-align: left; font-weight: 400; }
+  table.rates .name { display: block; font-weight: 700; }
+  table.rates .sub { display: block; color: var(--muted); font-size: 16px; font-weight: 400; margin-top: 2px; }
+  table.rates td.every { text-align: center; }
+  .tbl-note { margin-top: 12px; }
+  .source { font-size: 15px; color: var(--muted); margin-top: 4px; }
   footer { margin-top: 36px; font-size: 16px; line-height: 1.45; color: var(--muted); }
   .quiet { margin-top: 18px; font-size: 14px; }
   .quiet a { color: var(--muted); }
@@ -79,8 +106,48 @@
   </section>
 
   <section class="card">
-    <h2>If you stay on your own</h2>
-    <p>Farmers ties your renewal rate to new business. In a quarter you miss the PL new business minimum, your renewal rate can drop much lower. Ask your district manager for your exact 2027 numbers before we talk money.</p>
+    <h2>What's changing in 2027</h2>
+    <h3>New business: Farmers now pays by star rating</h3>
+    <div class="table-wrap">
+      <table class="rates">
+        <thead>
+          <tr>
+            <th scope="col">Line</th>
+            <th scope="col">Old rate</th>
+            <th scope="col">New 1 star</th>
+            <th scope="col">New 2 star</th>
+            <th scope="col">New 3 star</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="name">Auto</span><span class="sub">Mid-Century, TCM and Farmers Auto</span></th>
+            <td>9%</td>
+            <td>7.5%</td>
+            <td>9.5%</td>
+            <td>11.5%</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="name">Home</span><span class="sub">Fire</span></th>
+            <td>12%</td>
+            <td>10%</td>
+            <td>12%</td>
+            <td>13%</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="name">Bristol West</span></th>
+            <td>9%</td>
+            <td class="every" colspan="3">7.5% for every star</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">Each new policy is paid by its star rating. Bristol West has one rate for every policy.</p>
+    <h3>Renewals: a lower starting point</h3>
+    <p>Farmers' 2027 example shows the Auto base renewal rate going from 4.5% to 3.5%. VRC points can lift it back up, but only in quarters you hit them. In any quarter you write less than $12,000 of qualifying personal lines new business, Auto, Home and Umbrella renew at 1%.</p>
+    <h3>What it means</h3>
+    <p>The same book and the same hard work pay less in 2027 unless new business keeps up every single quarter. Carrying that pressure is the part I'd take off your plate.</p>
+    <p class="source">From Farmers' 2027 Agency Sales Compensation guidelines and the agent portal comp change notice. Ask your district manager for your exact numbers.</p>
   </section>
 
   <section class="split">
