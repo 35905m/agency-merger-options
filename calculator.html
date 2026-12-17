@@ -80,7 +80,7 @@
   .miles button:hover { border-color: var(--accent); }
   .check { display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 10px 12px; margin-bottom: 16px; font-weight: 600; }
   .check input { width: 20px; height: 20px; }
-  .lands { font-size: clamp(42px, 5vw, 60px); line-height: 1.05; font-weight: 650; margin: 0; }
+  .lands { font-size: clamp(28px, 3vw, 36px); line-height: 1.15; font-weight: 650; margin: 0; }
   .delta { min-height: 24px; color: var(--muted); margin: 6px 0 8px; }
   .chart { width: 100%; height: auto; display: block; }
   .section { margin-top: 28px; }
@@ -111,7 +111,7 @@
 <div class="wrap">
   <header>
     <h1>2027 Commission Calculator</h1>
-    <p class="lead">Pick Home or Auto, then enter the numbers to see where the 2027 renewal rate lands, from the base up to the max.</p>
+    <p class="lead">Enter your 2026 results. If nothing changes, this is the 2027 rate.</p>
   </header>
 
   <div class="seg" role="group" aria-label="Line">
@@ -122,11 +122,11 @@
   <div class="layout">
     <form class="card" id="form" autocomplete="off">
       <div class="field">
-        <label for="size">Agency size</label>
+        <label for="size">2026 agency size</label>
         <select id="size"></select>
       </div>
       <div class="field">
-        <label for="pl">Net PL new business this quarter ($)</label>
+        <label for="pl">2026 net PL new business per quarter ($)</label>
         <input id="pl" inputmode="decimal" value="12750">
       </div>
       <div class="miles">
@@ -135,30 +135,30 @@
         <button type="button" id="m3"></button>
       </div>
       <div class="field">
-        <label for="life">Life points hit</label>
+        <label for="life">2026 Life points hit</label>
         <select id="life"></select>
       </div>
       <div class="field">
-        <label for="bi">BI points hit</label>
+        <label for="bi">2026 BI points hit</label>
         <select id="bi"></select>
       </div>
       <div class="field">
-        <label for="lr">Loss ratio score (%)</label>
+        <label for="lr">2026 loss ratio score (%)</label>
         <input id="lr" inputmode="decimal" placeholder="Leave blank for 0">
       </div>
-      <label class="check"><input id="enrolled" type="checkbox"> In a retention program all quarter</label>
+      <label class="check"><input id="enrolled" type="checkbox"> 2026 retention program all quarter</label>
       <div class="field">
-        <label for="sr">Share of survival target reached (%)</label>
+        <label for="sr">2026 share of survival target reached (%)</label>
         <input id="sr" inputmode="decimal" value="0" placeholder="0 to 100">
       </div>
       <div class="field">
-        <label for="cur" id="cur-label">Current 2026 Home rate (%)</label>
+        <label for="cur" id="cur-label">2026 Home rate (%)</label>
         <input id="cur" inputmode="decimal" placeholder="Optional">
       </div>
     </form>
 
     <div class="card">
-      <p class="lands" id="lands">Lands at 4.5%</p>
+      <p class="lands" id="lands">If 2026 repeats, 2027 lands at 4.5%</p>
       <p class="delta" id="delta"></p>
       <svg id="chart" class="chart" viewBox="0 0 720 500" role="img" aria-label="Stacked bar chart of the 2027 renewal rate"></svg>
     </div>
@@ -325,7 +325,7 @@
     $("m1").textContent = money(size.m1);
     $("m2").textContent = money(size.m2);
     $("m3").textContent = money(size.m3);
-    $("cur-label").textContent = "Current 2026 " + line + " rate (%)";
+    $("cur-label").textContent = "2026 " + line + " rate (%)";
     $("btn-home").setAttribute("aria-pressed", line === "Home" ? "true" : "false");
     $("btn-auto").setAttribute("aria-pressed", line === "Auto" ? "true" : "false");
 
@@ -363,7 +363,7 @@
     var curRaw = cur.trim() === "" ? null : num(cur);
     var delta = curRaw === null ? null : total - curRaw;
 
-    $("lands").textContent = "Lands at " + fmt(total) + "%";
+    $("lands").textContent = "If 2026 repeats, 2027 lands at " + fmt(total) + "%";
     $("delta").textContent = tier1
       ? "Under " + money(TIER2_MIN) + " net PL new business, so the Tier 1 rate applies."
       : (delta !== null && curRaw !== null
