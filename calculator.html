@@ -173,7 +173,7 @@
           <tr>
             <th scope="col">Piece</th>
             <th class="num" scope="col">This agent</th>
-            <th class="num" scope="col">Max</th>
+            <th class="num" scope="col">2027 estimate based on 2026 results</th>
             <th scope="col">Targets</th>
           </tr>
         </thead>
@@ -283,7 +283,7 @@
     function y(v) { return bottom - ((bottom - top) * v) / yMax; }
     var bars = [
       { cx: 200, segs: segs, title: "Lands at " + fmt(total) + "%", foot: "My 2026 results" },
-      { cx: 460, segs: maxSegs, title: "Max: " + fmt(maxTotal) + "%", foot: "2027 maximum" }
+      { cx: 460, segs: maxSegs, title: fmt(maxTotal) + "%", foot: "2027 estimate based on 2026 results" }
     ];
     var parts = [];
     for (var t = 0; t <= yMax; t += 1) {
