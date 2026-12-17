@@ -158,8 +158,8 @@
     </form>
 
     <div class="card">
-      <p class="lands" id="lands">If 2026 repeats, 2027 lands at 4.5%</p>
-      <p class="delta" id="delta"></p>
+      <p class="lands" id="lands">2027 Estimates based on 2026 results</p>
+      <p class="delta" id="delta">2026: 5.5% | 2027 estimate: 4.5% (-1.0 pts)</p>
       <svg id="chart" class="chart" viewBox="0 0 720 500" role="img" aria-label="Stacked bar chart of the 2027 renewal rate"></svg>
     </div>
   </div>
@@ -172,8 +172,8 @@
         <thead>
           <tr>
             <th scope="col">Piece</th>
-            <th class="num" scope="col">This agent</th>
-            <th class="num" scope="col">2027 estimate based on 2026 results</th>
+            <th class="num" scope="col">2026 Production</th>
+            <th class="num" scope="col">2027 Estimated Production</th>
             <th scope="col">Targets</th>
           </tr>
         </thead>
@@ -227,6 +227,7 @@
     "1": { nbQ: [5, 6, 8, 10, 12, 15], refQ: [15, 18, 24, 30, 36, 45], nbR: [20, 24, 32, 40, 48, 60], refR: [60, 72, 96, 120, 144, 180] }
   };
   var BASES = { Home: 4.5, Auto: 3.5 };
+  var BASES_2026 = { Home: 5.5, Auto: 4.5 };
   var TIER1 = 1.0;
   var TIER2_MIN = 12000;
   var COLORS = { base: "#BFBFBF", pl: "#0B4A92", life: "#3C87C8", bi: "#5AAAE0", lr: "#9FD3F0", sr: "#BDE5F7", line: "#7D3C98" };
@@ -278,13 +279,24 @@
     select.value = current;
   }
 
-  function draw(svg, segs, maxSegs, total, maxTotal, curRaw) {
+  function pieceSegs(base, plPts, life, bi, lrPts, srPts, tier1) {
+    if (tier1) return [{ label: "Tier 1 rate", pts: TIER1, color: COLORS.base, dark: true }];
+    return [
+      { label: "Base Rate", pts: base, color: COLORS.base, dark: true },
+      { label: "PL Production", pts: plPts, color: COLORS.pl, dark: false },
+      { label: "Life", pts: life, color: COLORS.life, dark: false },
+      { label: "BI", pts: bi, color: COLORS.bi, dark: false },
+      { label: "Loss Ratio", pts: lrPts, color: COLORS.lr, dark: true },
+      { label: "Survival Rate", pts: srPts, color: COLORS.sr, dark: true }
+    ];
+  }
+  function sumPts(segs) {
+    return segs.reduce(function (a, s) { return a + s.pts; }, 0);
+  }
+
+  function draw(svg, bars, curRaw) {
     var W = 720, H = 500, top = 40, bottom = 440, left = 56, yMax = 12, bw = 150;
     function y(v) { return bottom - ((bottom - top) * v) / yMax; }
-    var bars = [
-      { cx: 200, segs: segs, title: "Lands at " + fmt(total) + "%", foot: "My 2026 results" },
-      { cx: 460, segs: maxSegs, title: fmt(maxTotal) + "%", foot: "2027 estimate based on 2026 results" }
-    ];
     var parts = [];
     for (var t = 0; t <= yMax; t += 1) {
       parts.push('<line x1="' + left + '" x2="' + (W - 20) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="#e8dfe1" stroke-width="1"></line>');
@@ -305,19 +317,17 @@
         }
       });
       parts.push('<text x="' + b.cx + '" y="' + (y(totalB) - 10) + '" text-anchor="middle" font-size="14" font-weight="600" fill="#2b2527">' + b.title + "</text>");
-      parts.push('<text x="' + b.cx + '" y="' + (bottom + 24) + '" text-anchor="middle" font-size="13" fill="#2b2527">' + b.foot + "</text>");
+      parts.push('<text x="' + b.cx + '" y="' + (bottom + 24) + '" text-anchor="middle" font-size="12" fill="#2b2527">' + b.foot + "</text>");
     });
     if (curRaw !== null && curRaw > 0 && curRaw <= yMax) {
       parts.push('<line x1="' + left + '" x2="' + (W - 20) + '" y1="' + y(curRaw) + '" y2="' + y(curRaw) + '" stroke="' + COLORS.line + '" stroke-width="2" stroke-dasharray="7 5"></line>');
       parts.push('<text x="' + (W - 24) + '" y="' + (y(curRaw) - 6) + '" text-anchor="end" font-size="13" font-weight="600" fill="#2b2527">This year: ' + fmt(curRaw) + "%</text>");
     }
     svg.innerHTML = parts.join("");
-    svg.setAttribute("aria-label", "Stacked bar chart of the 2027 " + line + " renewal rate");
+    svg.setAttribute("aria-label", "Stacked bar chart comparing 2026 production with the 2027 estimate for " + line);
   }
 
   function render() {
-    var BASE = BASES[line];
-    var MAX_TOTAL = BASE + 3.5 + 1.0 + 1.0 + 0.5 + 1.0;
     var size = SIZES[+$("size").value] || SIZES[1];
     var band = bandOf(size.upper);
     fillPoints($("life"), LIFE, band, $("life").value || "0");
@@ -339,49 +349,36 @@
     var lrPts = tier1 || lrRaw.trim() === "" ? 0 : clamp(((105 - lrScore) / 10) * 0.5, 0, 0.5);
     var share = clamp(num($("sr").value), 0, 100) / 100;
     var srPts = tier1 ? 0 : ($("enrolled").checked ? 0.5 + 0.5 * share : 1.0 * share);
-    var baseNow = tier1 ? TIER1 : BASE;
-    var segs = tier1
-      ? [{ label: "Tier 1 rate", pts: TIER1, color: COLORS.base, dark: true }]
-      : [
-          { label: "Base Rate", pts: BASE, color: COLORS.base, dark: true },
-          { label: "PL Production", pts: plPts, color: COLORS.pl, dark: false },
-          { label: "Life", pts: lifePts, color: COLORS.life, dark: false },
-          { label: "BI", pts: biPts, color: COLORS.bi, dark: false },
-          { label: "Loss Ratio", pts: lrPts, color: COLORS.lr, dark: true },
-          { label: "Survival Rate", pts: srPts, color: COLORS.sr, dark: true }
-        ];
-    var total = segs.reduce(function (a, s) { return a + s.pts; }, 0);
-    var maxSegs = [
-      { label: "Base Rate", pts: BASE, color: COLORS.base, dark: true },
-      { label: "PL Production", pts: 3.5, color: COLORS.pl, dark: false },
-      { label: "Life", pts: 1.0, color: COLORS.life, dark: false },
-      { label: "BI", pts: 1.0, color: COLORS.bi, dark: false },
-      { label: "Loss Ratio", pts: 0.5, color: COLORS.lr, dark: true },
-      { label: "Survival Rate", pts: 1.0, color: COLORS.sr, dark: true }
-    ];
+    var base2026 = tier1 ? TIER1 : BASES_2026[line];
+    var base2027 = tier1 ? TIER1 : BASES[line];
+    var life2026 = Math.min(lifePts, 0.5);
+    var bi2026 = Math.min(biPts, 0.5);
+    var segs2026 = pieceSegs(base2026, plPts, life2026, bi2026, lrPts, srPts, tier1);
+    var segs2027 = pieceSegs(base2027, plPts, lifePts, biPts, lrPts, srPts, tier1);
+    var total2026 = sumPts(segs2026);
+    var total2027 = sumPts(segs2027);
     var cur = curs[line];
     var curRaw = cur.trim() === "" ? null : num(cur);
-    var delta = curRaw === null ? null : total - curRaw;
+    var gap = total2027 - total2026;
 
-    $("lands").textContent = "If 2026 repeats, 2027 lands at " + fmt(total) + "%";
-    $("delta").textContent = tier1
-      ? "Under " + money(TIER2_MIN) + " net PL new business, so the Tier 1 rate applies."
-      : (delta !== null && curRaw !== null
-        ? "This year " + fmt(curRaw) + "%. 2027 is " + (delta >= 0 ? "+" : "-") + fmt(Math.abs(delta)) + " pts."
-        : "");
+    $("lands").textContent = "2027 Estimates based on 2026 results";
+    $("delta").textContent = "2026: " + fmt(total2026) + "% | 2027 estimate: " + fmt(total2027) + "% (" + (gap >= 0 ? "+" : "-") + fmt(Math.abs(gap)) + " pts)";
 
-    draw($("chart"), segs, maxSegs, total, MAX_TOTAL, curRaw);
+    draw($("chart"), [
+      { cx: 200, segs: segs2026, title: fmt(total2026) + "%", foot: "2026 Production" },
+      { cx: 500, segs: segs2027, title: fmt(total2027) + "%", foot: "2027 Estimated Production" }
+    ], curRaw);
 
     var rows = [
-      ["Base rate", fmt(baseNow) + "%", fmt(BASE) + "%", "Needs " + money(TIER2_MIN) + " net PL new business in the quarter. Below that, all " + line + " renewals pay " + fmt(TIER1) + "%."],
-      ["PL Production", fmt(plPts) + " pts", "3.5 pts", money(size.m1) + " = 0, " + money(size.m2) + " = 2.5, " + money(size.m3) + " = 3.5"],
-      ["Life", fmt(lifePts) + " pts", "1.0 pt", "0.5 / 0.75 / 1.0 at " + LIFE["0.5"].nbQ[band] + " / " + LIFE["0.75"].nbQ[band] + " / " + LIFE["1"].nbQ[band] + " a quarter, or " + LIFE["0.5"].nbR[band] + " / " + LIFE["0.75"].nbR[band] + " / " + LIFE["1"].nbR[band] + " in 12 months"],
+      ["Base rate", fmt(base2026) + "%", fmt(base2027) + "%", "Needs " + money(TIER2_MIN) + " net PL new business in the quarter. Below that, all " + line + " renewals pay " + fmt(TIER1) + "%."],
+      ["PL Production", fmt(plPts) + " pts", fmt(plPts) + " pts", money(size.m1) + " = 0, " + money(size.m2) + " = 2.5, " + money(size.m3) + " = 3.5"],
+      ["Life", fmt(life2026) + " pts", fmt(lifePts) + " pts", "0.5 / 0.75 / 1.0 at " + LIFE["0.5"].nbQ[band] + " / " + LIFE["0.75"].nbQ[band] + " / " + LIFE["1"].nbQ[band] + " a quarter, or " + LIFE["0.5"].nbR[band] + " / " + LIFE["0.75"].nbR[band] + " / " + LIFE["1"].nbR[band] + " in 12 months"],
       ["Life referrals instead", "", "", "0.5 / 0.75 / 1.0 at " + LIFE["0.5"].refQ[band] + " / " + LIFE["0.75"].refQ[band] + " / " + LIFE["1"].refQ[band] + " a quarter, or " + LIFE["0.5"].refR[band] + " / " + LIFE["0.75"].refR[band] + " / " + LIFE["1"].refR[band] + " in 12 months"],
-      ["BI", fmt(biPts) + " pts", "1.0 pt", "0.5 / 0.75 / 1.0 at " + BI["0.5"].nbQ[band] + " / " + BI["0.75"].nbQ[band] + " / " + BI["1"].nbQ[band] + " a quarter, or " + BI["0.5"].nbR[band] + " / " + BI["0.75"].nbR[band] + " / " + BI["1"].nbR[band] + " in 12 months"],
+      ["BI", fmt(bi2026) + " pts", fmt(biPts) + " pts", "0.5 / 0.75 / 1.0 at " + BI["0.5"].nbQ[band] + " / " + BI["0.75"].nbQ[band] + " / " + BI["1"].nbQ[band] + " a quarter, or " + BI["0.5"].nbR[band] + " / " + BI["0.75"].nbR[band] + " / " + BI["1"].nbR[band] + " in 12 months"],
       ["BI referrals instead", "", "", "0.5 / 0.75 / 1.0 at " + BI["0.5"].refQ[band] + " / " + BI["0.75"].refQ[band] + " / " + BI["1"].refQ[band] + " a quarter, or " + BI["0.5"].refR[band] + " / " + BI["0.75"].refR[band] + " / " + BI["1"].refR[band] + " in 12 months"],
-      ["Loss Ratio", fmt(lrPts) + " pts", "0.5 pt", "Score of 105% = 0, 95% = 0.5, straight line between"],
-      ["Survival Rate", fmt(srPts) + " pts", "1.0 pt", "0.5 for a retention program all quarter, plus up to 0.5 for reaching the survival target. Without a program, up to 1.0."],
-      ["Total", fmt(total) + "%", fmt(MAX_TOTAL) + "%", ""]
+      ["Loss Ratio", fmt(lrPts) + " pts", fmt(lrPts) + " pts", "Score of 105% = 0, 95% = 0.5, straight line between"],
+      ["Survival Rate", fmt(srPts) + " pts", fmt(srPts) + " pts", "0.5 for a retention program all quarter, plus up to 0.5 for reaching the survival target. Without a program, up to 1.0."],
+      ["Total", fmt(total2026) + "%", fmt(total2027) + "%", ""]
     ];
     $("caption").textContent = "Targets shown for agency size " + size.label + ". Points between milestones and loss ratio points are straight-line estimates.";
     $("rows").innerHTML = rows.filter(function (r) { return r[1] !== "" || r[3] !== ""; }).map(function (r) {
