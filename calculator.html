@@ -81,7 +81,6 @@
   .check { display: flex; align-items: center; gap: 10px; border-radius: 12px; padding: 10px 12px; margin-bottom: 16px; font-weight: 600; }
   .check input { width: 20px; height: 20px; }
   .lands { font-size: clamp(28px, 3vw, 36px); line-height: 1.15; font-weight: 650; margin: 0; }
-  .delta { min-height: 24px; color: var(--muted); margin: 6px 0 8px; }
   .chart { width: 100%; height: auto; display: block; }
   .section { margin-top: 28px; }
   .caption { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
@@ -159,7 +158,6 @@
 
     <div class="card">
       <p class="lands" id="lands">What 2026 production pays in 2027</p>
-      <p class="delta" id="delta">2026: 5.5% | 2027 estimate: 4.5% (-1.0 pts)</p>
       <svg id="chart" class="chart" viewBox="0 0 720 500" role="img" aria-label="Stacked bar chart of the 2027 renewal rate"></svg>
     </div>
   </div>
@@ -359,10 +357,8 @@
     var total2027 = sumPts(segs2027);
     var cur = curs[line];
     var curRaw = cur.trim() === "" ? null : num(cur);
-    var gap = total2027 - total2026;
 
     $("lands").textContent = "What 2026 production pays in 2027";
-    $("delta").textContent = "2026: " + fmt(total2026) + "% | 2027 estimate: " + fmt(total2027) + "% (" + (gap >= 0 ? "+" : "-") + fmt(Math.abs(gap)) + " pts)";
 
     draw($("chart"), [
       { cx: 200, segs: segs2026, title: fmt(total2026) + "%", foot: "2026 Production" },
