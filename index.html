@@ -109,53 +109,18 @@
   footer { margin-top: 28px; font-size: 16px; line-height: 1.45; color: var(--muted); }
   .quiet { margin-top: 18px; font-size: 14px; }
   .quiet a { color: var(--muted); }
-  select {
-    width: 100%; font: inherit; font-size: 18px; color: var(--ink); background: #fff;
-    border: 1px solid #d9cfd2; border-radius: 10px; padding: 12px 14px;
+  .calc-link { margin: 36px 0 0; }
+  .calc-link a {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 650;
+    font-size: 18px;
+    padding: 12px 22px;
+    border-radius: 999px;
   }
-  select:focus { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; margin-top: 12px; }
-  .calc .field { margin-bottom: 18px; }
-  .hint { display: block; color: var(--muted); font-size: 15px; font-weight: 400; margin-top: 2px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .chips button {
-    font: inherit; font-size: 16px; color: var(--ink); background: var(--bg);
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer;
-  }
-  .chips button:hover, .chips button:focus { border-color: var(--accent); outline: 0; }
-  .check { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 18px; margin: 4px 0 18px; }
-  .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
-  details.helper { margin: -6px 0 18px; font-size: 16px; }
-  details.helper summary { cursor: pointer; color: var(--accent); }
-  details.helper .grid2 { gap: 12px 16px; }
-  details.helper label { font-size: 15px; }
-  .result { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 14px; }
-  .big { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .big .line { font-size: 15px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
-  .big .num { font-size: clamp(40px, 5vw, 56px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .big .vs { font-size: 16px; color: var(--muted); min-height: 1.5em; }
-  .pts { font-size: 18px; margin: 14px 0 6px; }
-  .warn { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: 17px; margin: 12px 0; }
-  .bars { margin-top: 10px; }
-  .bar-label { font-size: 15px; color: var(--muted); margin: 12px 0 4px; display: flex; justify-content: space-between; }
-  .track { position: relative; height: 30px; border-radius: 8px; background: #fff; border: 1px solid var(--line); overflow: visible; }
-  .track .max { position: absolute; top: 0; bottom: 0; left: 0; border-right: 2px dashed #b9adb1; border-radius: 8px 0 0 8px; }
-  .track .seg { position: absolute; top: 0; bottom: 0; }
-  .track .seg.base { background: #cfc6c9; border-radius: 7px 0 0 7px; }
-  .track .seg.pl { background: #c2416d; }
-  .track .seg.life { background: #d9708f; }
-  .track .seg.bi { background: #e898b0; }
-  .track .seg.lr { background: #f0b9ca; }
-  .track .seg.sr { background: #f6d6e0; }
-  .track .now { position: absolute; top: -6px; bottom: -6px; width: 3px; background: var(--ink); }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); margin-top: 12px; }
-  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  table.rates.pieces td.t { text-align: left; font-size: 16px; }
-  @media (max-width: 800px) {
-    .calc { display: block; }
-    .result { margin-top: 8px; }
-    table.rates.pieces { min-width: 600px; }
-  }
+  .calc-link a:hover { filter: brightness(.97); }
   @media (max-width: 800px) {
     body { font-size: 18px; }
     .wrap { padding: 32px 18px 56px; }
@@ -231,7 +196,6 @@
       <h5 class="subhead">Renewals: a lower starting point</h5>
       <p>Farmers' 2027 example shows the Auto base renewal rate going from 4.5% to 3.5%. The Home base renewal rate drops to 4.5% in 2027. VRC points can lift both back up, but only in quarters you hit them. In any quarter you write less than $12,000 of qualifying personal lines new business, Auto, Home and Umbrella renew at 1%.</p>
       <p class="source">From Farmers' 2027 Agency Sales Compensation guidelines and the agent portal comp change notice. Ask your district manager for your exact numbers.</p>
-      <p><a href="#calc2027">See where your 2027 renewal rate would land</a> if next year looks like this year.</p>
       <p>Plenty of agents do this and make it work. Just be honest about what it takes, because the bar is going up either way.</p>
       <ul class="cols">
         <li>What would you need to change to hit your 2027 targets, and do you want to do that work?</li>
@@ -255,89 +219,8 @@
     </article>
   </section>
 
-  <section class="card" id="calc2027">
-    <h2>Where would 2027 land?</h2>
-    <p class="quiet"><a href="calculator.html">2027 Commission Calculator</a></p>
-    <p class="note">Put in this year's numbers. If next year looks the same, this is about where your 2027 renewal rate lands, between the base and the max. Nothing you type leaves this page.</p>
-    <div class="calc">
-      <div>
-        <div class="field">
-          <label for="c-size">Agency size<span class="hint">October rolling 12-month personal lines premium, all series</span></label>
-          <select id="c-size"></select>
-        </div>
-        <div class="field">
-          <label for="c-pl">Net PL new business this quarter ($)<span class="hint">Qualifying personal lines new business premium for 3 months</span></label>
-          <input id="c-pl" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
-          <div class="chips" id="c-chips"></div>
-        </div>
-        <div class="field">
-          <label for="c-life">Life points</label>
-          <select id="c-life"><option value="0">None</option><option value="0.5">0.5</option><option value="0.75">0.75</option><option value="1">1.0</option></select>
-        </div>
-        <div class="field">
-          <label for="c-bi">Business insurance points</label>
-          <select id="c-bi"><option value="0">None</option><option value="0.5">0.5</option><option value="0.75">0.75</option><option value="1">1.0</option></select>
-        </div>
-        <div class="field">
-          <label for="c-lr">Loss Ratio Score (%)<span class="hint">From the Loss Ratio Score report. Lower is better. Leave blank for 0 points.</span></label>
-          <input id="c-lr" type="text" inputmode="decimal" autocomplete="off" placeholder="Leave blank for 0">
-        </div>
-        <label class="check"><input id="c-prog" type="checkbox"> In a retention program all quarter</label>
-        <div class="field">
-          <label for="c-sr">Share of survival rate target reached (%)<span class="hint">How much of the year-to-date improvement target is done. 100 means the target is hit.</span></label>
-          <input id="c-sr" type="text" inputmode="decimal" autocomplete="off" placeholder="0">
-        </div>
-        <details class="helper">
-          <summary>Work it out from the survival rate report</summary>
-          <div class="grid2">
-            <div><label for="h-base">Baseline (Nov 2026) %</label><input id="h-base" type="text" inputmode="decimal" autocomplete="off"></div>
-            <div><label for="h-p90">State 90th percentile %</label><input id="h-p90" type="text" inputmode="decimal" autocomplete="off"></div>
-            <div><label for="h-ytd">Year-to-date survival rate %</label><input id="h-ytd" type="text" inputmode="decimal" autocomplete="off"></div>
-            <div><label for="h-q">Quarter</label><select id="h-q"><option value="2">Q2</option><option value="3">Q3</option><option value="4" selected>Q4</option></select></div>
-          </div>
-          <p class="hint" id="h-out">Fill in all three numbers.</p>
-        </details>
-        <div class="grid2">
-          <div class="field"><label for="c-now-home">Home rate now (%)<span class="hint">Optional</span></label><input id="c-now-home" type="text" inputmode="decimal" autocomplete="off" placeholder="Optional"></div>
-          <div class="field"><label for="c-now-auto">Auto rate now (%)<span class="hint">Optional</span></label><input id="c-now-auto" type="text" inputmode="decimal" autocomplete="off" placeholder="Optional"></div>
-        </div>
-      </div>
-      <div class="result" aria-live="polite">
-        <div class="big">
-          <div><div class="line">Home lands at</div><div class="num" id="r-home">4.5%</div><div class="vs" id="r-home-vs"></div></div>
-          <div><div class="line">Auto lands at</div><div class="num" id="r-auto">3.5%</div><div class="vs" id="r-auto-vs"></div></div>
-        </div>
-        <div class="warn" id="r-tier1" hidden></div>
-        <p class="pts" id="r-pts"></p>
-        <div class="bars">
-          <div class="bar-label"><span>Home</span><span>max 11.5%</span></div>
-          <div class="track" id="b-home"></div>
-          <div class="bar-label"><span>Auto</span><span>max 10.5%</span></div>
-          <div class="track" id="b-auto"></div>
-        </div>
-        <div class="legend">
-          <span><i style="background:#cfc6c9"></i>Base</span>
-          <span><i style="background:#c2416d"></i>PL production</span>
-          <span><i style="background:#d9708f"></i>Life</span>
-          <span><i style="background:#e898b0"></i>BI</span>
-          <span><i style="background:#f0b9ca"></i>Loss ratio</span>
-          <span><i style="background:#f6d6e0"></i>Survival</span>
-          <span><i style="background:#2b2527;width:3px"></i>Rate now</span>
-        </div>
-        <p class="hint" id="r-est"></p>
-      </div>
-    </div>
+  <p class="calc-link"><a href="calculator.html">2027 Commission Calculator</a></p>
 
-    <h4 style="margin-top:28px">How each piece is earned</h4>
-    <div class="table-wrap">
-      <table class="rates pieces">
-        <thead><tr><th scope="col">Piece</th><th scope="col">Yours</th><th scope="col">Max</th><th scope="col" id="t-head" style="text-align:left">Targets for this agency size</th></tr></thead>
-        <tbody id="t-body"></tbody>
-      </table>
-    </div>
-    <p class="tbl-note">Points are the same for Home and Auto. Each quarter's points set the renewal rate for the next three months. Life and BI count the better of the quarter or the last 12 months, production or referrals, measured separately.</p>
-    <p class="source">From Farmers' 2027 Agency Sales Compensation guidelines for Tier 2 states. Points between the PL milestones are a straight-line estimate, since Farmers doesn't publish that scale. Farmers' Home example lands at 10.05%, and this page gets 9.97% from the same numbers. Your district manager has your exact targets.</p>
-  </section>
 
   <section class="card">
     <h2>Your numbers</h2>
@@ -372,128 +255,5 @@
     <p>The Nick Martinez Insurance Agency. This page is not from Farmers and is not legal or tax advice. Your agent agreement and your district manager have the final say on what's allowed and what you'd be paid. Nothing here is a promise.</p>
   </footer>
 </div>
-<script src="vrc-calc.js"></script>
-<script>
-{
-  const V = window.VRC;
-  const $ = id => document.getElementById(id);
-  const num = id => { const v = parseFloat(String($(id).value).replace(/[$,%\s]/g, "")); return isNaN(v) ? null : v; };
-  const money = n => "$" + Math.round(n).toLocaleString("en-US");
-  const pct = n => { const v = Math.round(n * 1000) / 1000; return (Number.isInteger(v) ? v.toFixed(1) : v.toString()) + "%"; };
-  const pts = n => (Math.round(n * 100) / 100).toFixed(2);
-
-  V.PL.forEach((row, i) => {
-    const o = document.createElement("option");
-    o.value = i; o.textContent = row[0];
-    $("c-size").appendChild(o);
-  });
-
-  function chips() {
-    const row = V.PL[+$("c-size").value];
-    const box = $("c-chips"); box.textContent = "";
-    [[row[1], "0 pts"], [row[2], "2.5 pts"], [row[3], "3.5 pts"]].forEach(([amt, label]) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = money(amt) + " = " + label;
-      b.addEventListener("click", () => { $("c-pl").value = amt; update(); });
-      box.appendChild(b);
-    });
-  }
-
-  function helper() {
-    const base = num("h-base"), p90 = num("h-p90"), ytd = num("h-ytd"), q = +$("h-q").value;
-    if (base == null || p90 == null || ytd == null) { $("h-out").textContent = "Fill in all three numbers."; return; }
-    const yt = V.srYearTarget(base, p90);
-    const target = base + (yt - base) * q / 4;
-    let share;
-    if (ytd >= target) share = 100;
-    else if (ytd > base) share = (ytd - base) / (target - base) * 100;
-    else share = 0;
-    $("c-sr").value = Math.round(share);
-    $("h-out").textContent = "Year-end target " + pct(Math.round(yt * 10) / 10) + ", Q" + q + " target " + pct(Math.round(target * 10) / 10) + ". That's " + Math.round(share) + "% of the way.";
-    update();
-  }
-
-  function bar(el, base, max, r, now) {
-    const scale = 12, w = v => (v / scale * 100) + "%";
-    el.textContent = "";
-    const mx = document.createElement("div"); mx.className = "max"; mx.style.width = w(max); el.appendChild(mx);
-    const parts = r.tier1 ? [["base", V.TIER1_RATE]] :
-      [["base", base], ["pl", r.pl], ["life", r.life], ["bi", r.bi], ["lr", r.lr], ["sr", r.sr]];
-    let left = 0;
-    parts.forEach(([cls, v]) => {
-      if (v <= 0) return;
-      const d = document.createElement("div"); d.className = "seg " + cls;
-      d.style.left = w(left); d.style.width = w(v); el.appendChild(d); left += v;
-    });
-    if (now != null && now > 0) {
-      const t = document.createElement("div"); t.className = "now"; t.style.left = "calc(" + w(Math.min(now, scale)) + " - 1px)";
-      t.title = "Rate now " + pct(now); el.appendChild(t);
-    }
-  }
-
-  function vs(el, rate, now) {
-    if (now == null) { el.textContent = ""; return; }
-    const d = Math.round((rate - now) * 100) / 100;
-    el.textContent = "Now " + pct(now) + (d === 0 ? ", no change" : d < 0 ? ", down " + Math.abs(d) + " points" : ", up " + d + " points");
-  }
-
-  function table(r, size) {
-    const row = V.PL[size], g = row[4];
-    const t = (tbl, k) => tbl.map(x => x[k][g]).join(" / ");
-    const rows = [
-      ["Base rate", r.tier1 ? "1.0%" : "Home 4.5%, Auto 3.5%", "Home 4.5%, Auto 3.5%", "Needs " + money(V.TIER2_MIN) + " of net PL new business in the quarter. Under that, Auto and Home renew at 1.0%."],
-      ["PL production", pts(r.pl) + (r.plEstimate ? " (est.)" : ""), "3.50", money(row[1]) + " = 0, " + money(row[2]) + " = 2.5, " + money(row[3]) + " = 3.5"],
-      ["Life", pts(r.life), "1.00", "0.5 / 0.75 / 1.0 at " + t(V.LIFE, 1) + " policies a quarter, or " + t(V.LIFE, 3) + " in 12 months"],
-      ["Life referrals instead", "", "", "0.5 / 0.75 / 1.0 at " + t(V.LIFE, 2) + " a quarter, or " + t(V.LIFE, 4) + " in 12 months"],
-      ["Business insurance", pts(r.bi), "1.00", "0.5 / 0.75 / 1.0 at " + t(V.BI, 1) + " a quarter, or " + t(V.BI, 3) + " in 12 months"],
-      ["BI referrals instead", "", "", "0.5 / 0.75 / 1.0 at " + t(V.BI, 2) + " a quarter, or " + t(V.BI, 4) + " in 12 months"],
-      ["Loss ratio", pts(r.lr), "0.50", "Score of 105% = 0, 95% = 0.5, straight line between. Farmers' example: 97.2% = 0.39"],
-      ["Survival rate", pts(r.sr), "1.00", "0.5 for a retention program all quarter, plus up to 0.5 for hitting the target. Without a program, up to 1.0 for hitting the target."],
-      ["Total", pts(r.total) + " pts", "7.00 pts", "Home " + pct(r.home) + " of 11.5%, Auto " + pct(r.auto) + " of 10.5%"]
-    ];
-    const body = $("t-body"); body.textContent = "";
-    rows.forEach(c => {
-      const tr = document.createElement("tr");
-      const th = document.createElement("th"); th.scope = "row"; th.textContent = c[0]; tr.appendChild(th);
-      [c[1], c[2]].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
-      const td = document.createElement("td"); td.className = "t"; td.textContent = c[3]; tr.appendChild(td);
-      body.appendChild(tr);
-    });
-    $("t-head").textContent = "Targets for " + row[0] + " (Life and BI: " + V.GROUPS[g] + ")";
-  }
-
-  function update() {
-    const size = +$("c-size").value;
-    const r = V.calc({
-      size: size, plPrem: num("c-pl"),
-      life: +$("c-life").value, bi: +$("c-bi").value,
-      lrScore: num("c-lr"), enrolled: $("c-prog").checked, srShare: num("c-sr")
-    });
-    const nowH = num("c-now-home"), nowA = num("c-now-auto");
-    $("r-home").textContent = pct(r.home);
-    $("r-auto").textContent = pct(r.auto);
-    vs($("r-home-vs"), r.home, nowH);
-    vs($("r-auto-vs"), r.auto, nowA);
-    const w = $("r-tier1");
-    const blank = num("c-pl") == null;
-    if (blank) { w.hidden = false; w.textContent = "Add this quarter's net PL new business to check the " + money(V.TIER2_MIN) + " minimum that keeps the base rate."; }
-    else if (r.tier1) { w.hidden = false; w.textContent = "Under " + money(V.TIER2_MIN) + " of net PL new business in a quarter, every Auto and Home renewal pays 1.0% for the next three months, whatever else is hit."; }
-    else w.hidden = true;
-    $("r-pts").textContent = r.tier1 ? "0 of 7 VRC points count this quarter." : pts(r.total) + " of 7 VRC points.";
-    $("r-est").textContent = r.plEstimate ? "The PL production points are an estimate because this amount falls between two milestones." : "";
-    bar($("b-home"), V.HOME_BASE, 11.5, r, nowH);
-    bar($("b-auto"), V.AUTO_BASE, 10.5, r, nowA);
-    table(r, size);
-  }
-
-  $("c-size").addEventListener("change", () => { chips(); update(); });
-  ["c-pl", "c-lr", "c-sr", "c-now-home", "c-now-auto"].forEach(id => $(id).addEventListener("input", update));
-  ["c-life", "c-bi", "c-prog"].forEach(id => $(id).addEventListener("change", update));
-  ["h-base", "h-p90", "h-ytd"].forEach(id => $(id).addEventListener("input", helper));
-  $("h-q").addEventListener("change", helper);
-  $("c-size").value = "0";
-  chips(); update();
-}
-</script>
 </body>
 </html>
